@@ -8,7 +8,9 @@
 </head>
 <body>
 
-  <article data-testid="test-todo-card" role="region" aria-label="Todo task card">
+  <article data-testid="test-todo-card" role="region" aria-label="Todo task card" id="todo-card">
+
+    <div class="priority-indicator" data-testid="test-todo-priority-indicator" id="priority-indicator"></div>
 
     <div class="card-header">
       <label class="checkbox-label" aria-label="Mark task as complete">
@@ -24,22 +26,36 @@
           Redesign the onboarding flow
         </h2>
         <div class="badge-row">
-          <span data-testid="test-todo-priority" aria-label="Priority: High">High</span>
+          <span data-testid="test-todo-priority" id="todo-priority" aria-label="Priority: High">High</span>
           <span data-testid="test-todo-status" id="todo-status" aria-label="Status: In Progress">In Progress</span>
         </div>
       </div>
     </div>
 
-    <p data-testid="test-todo-description">
-      Audit the current sign-up steps, identify drop-off points, and create updated
-      wireframes for the new three-step onboarding experience.
-    </p>
+    <div data-testid="test-todo-collapsible-section" id="todo-collapsible" class="collapsible-section">
+      <p data-testid="test-todo-description" id="todo-description">
+        Audit the current sign-up steps, identify drop-off points, and create updated
+        wireframes for the new three-step onboarding experience. This involves reviewing
+        analytics, conducting user interviews, mapping the current flow, identifying friction
+        points, and proposing a streamlined three-step process that improves conversion rates.
+      </p>
+    </div>
+    <button
+      data-testid="test-todo-expand-toggle"
+      id="expand-toggle"
+      type="button"
+      class="expand-toggle"
+      aria-expanded="false"
+      aria-controls="todo-collapsible"
+    >
+      Show more
+    </button>
 
     <div class="meta">
       <div class="meta-row">
         <span class="meta-label">Due</span>
-        <time data-testid="test-todo-due-date" datetime="2026-04-16T18:00:00Z">
-          Apr 16, 2026
+        <time data-testid="test-todo-due-date" id="todo-due-date" datetime="2026-04-17T23:59:00Z">
+          Apr 17, 2026
         </time>
       </div>
       <div class="meta-row">
@@ -52,7 +68,24 @@
         >
           Calculating...
         </span>
+        <span data-testid="test-todo-overdue-indicator" id="overdue-indicator" class="overdue-indicator" hidden aria-label="Task is overdue">
+          Overdue
+        </span>
       </div>
+    </div>
+
+    <div class="status-control-row">
+      <label for="status-control" class="meta-label">Status</label>
+      <select
+        data-testid="test-todo-status-control"
+        id="status-control"
+        aria-label="Change task status"
+        class="status-select"
+      >
+        <option value="Pending">Pending</option>
+        <option value="In Progress" selected>In Progress</option>
+        <option value="Done">Done</option>
+      </select>
     </div>
 
     <ul data-testid="test-todo-tags" role="list" aria-label="Task tags">
@@ -61,9 +94,10 @@
       <li>design</li>
     </ul>
 
-    <div class="card-footer">
+    <div class="card-footer" id="card-footer-actions">
       <button
         data-testid="test-todo-edit-button"
+        id="edit-button"
         aria-label="Edit task"
         type="button"
       >
@@ -77,6 +111,62 @@
         Delete
       </button>
     </div>
+
+    <form
+      data-testid="test-todo-edit-form"
+      id="edit-form"
+      class="edit-form hidden"
+      novalidate
+    >
+      <div class="form-group">
+        <label for="edit-title-input">Title</label>
+        <input
+          type="text"
+          data-testid="test-todo-edit-title-input"
+          id="edit-title-input"
+          placeholder="Task title"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit-description-input">Description</label>
+        <textarea
+          data-testid="test-todo-edit-description-input"
+          id="edit-description-input"
+          rows="4"
+          placeholder="Task description"
+        ></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="edit-priority-select">Priority</label>
+          <select data-testid="test-todo-edit-priority-select" id="edit-priority-select">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High" selected>High</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="edit-due-date-input">Due Date</label>
+          <input
+            type="date"
+            data-testid="test-todo-edit-due-date-input"
+            id="edit-due-date-input"
+          />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" data-testid="test-todo-cancel-button" id="cancel-button" class="btn-cancel">
+          Cancel
+        </button>
+        <button type="submit" data-testid="test-todo-save-button" id="save-button" class="btn-save">
+          Save
+        </button>
+      </div>
+    </form>
 
   </article>
 
